@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panchami</title>
+
+<!-- Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    overflow:hidden;
+}
+
+.card{
+    background:#fff;
+    width:360px;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+h1{
+    font-size:28px;
+    margin-bottom:30px;
+    color:#333;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+
+button{
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+#yes{
+    background:#28a745;
+    color:white;
+}
+
+#yes:hover{
+    transform:scale(1.05);
+}
+
+#no{
+    background:#dc3545;
+    color:white;
+}
+
+#result{
+    margin-top:25px;
+    font-size:24px;
+    font-weight:bold;
+    color:#ff1493;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🌸 ಪಂಚಮಿ ಉಂಡೆ ಬೇಕಾ ಬೇಡವಾ? 🌸</h1>
+
+    <div class="buttons">
+        <button id="yes">YES</button>
+        <button id="no">NO</button>
+    </div>
+
+    <div id="result"></div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const result = document.getElementById("result");
+
+function moveButton(){
+    noBtn.style.position="fixed";
+
+    const w=noBtn.offsetWidth;
+    const h=noBtn.offsetHeight;
+
+    const x=Math.random()*(window.innerWidth-w);
+    const y=Math.random()*(window.innerHeight-h);
+
+    noBtn.style.left=x+"px";
+    noBtn.style.top=y+"px";
+}
+
+document.addEventListener("mousemove",(e)=>{
+    const rect=noBtn.getBoundingClientRect();
+
+    const dx=e.clientX-(rect.left+rect.width/2);
+    const dy=e.clientY-(rect.top+rect.height/2);
+
+    const distance=Math.sqrt(dx*dx+dy*dy);
+
+    if(distance<170){
+        moveButton();
+    }
+});
+
+noBtn.addEventListener("mouseover",moveButton);
+noBtn.addEventListener("click",moveButton);
+noBtn.addEventListener("touchstart",(e)=>{
+    e.preventDefault();
+    moveButton();
+});
+
+yesBtn.addEventListener("click",()=>{
+    result.innerHTML="🎉 ಅಭಿನಂದನೆಗಳು! 🎉";
+
+    confetti({
+        particleCount:250,
+        spread:180,
+        origin:{y:0.6}
+    });
+
+    setTimeout(()=>{
+        confetti({
+            particleCount:200,
+            spread:160
+        });
+    },500);
+
+    setTimeout(()=>{
+        confetti({
+            particleCount:250,
+            spread:200
+        });
+    },1000);
+});
+</script>
+
+</body>
+</html>
